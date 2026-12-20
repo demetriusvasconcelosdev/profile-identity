@@ -1,0 +1,22 @@
+{
+  "name": "profile-identity",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "tsc --noEmit && node --test tests/*.test.ts",
+    "start": "node src/main.ts"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "@types/express": "^5.0.0",
+    "express-rate-limit": "^8.0.0",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "@types/node": "^26.6.12"
+  }
+}
