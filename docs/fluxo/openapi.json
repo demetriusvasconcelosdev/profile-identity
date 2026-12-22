@@ -1,0 +1,245 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0",
+    "title": "Perfil e imagem de conta",
+    "description": "A execução usou respostas simuladas da Meta para validar o fluxo local. Após o login, consulte o perfil, envie um PNG e remova a foto para restaurar as iniciais."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:4102",
+      "description": "Execução local"
+    }
+  ],
+  "paths": {
+    "/login/facebook": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Validar identidade",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accessToken": {
+                      "type": "string"
+                    },
+                    "expiresAt": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "example": {
+                  "accessToken": "<token>",
+                  "expiresAt": 1797971479223
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "accessToken": {
+                    "type": "string",
+                    "format": "password",
+                    "writeOnly": true
+                  }
+                }
+              },
+              "example": {
+                "accessToken": "<use-um-valor-local>"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Consultar perfil",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "initials": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "nullable": true
+                    }
+                  }
+                },
+                "example": {
+                  "name": "Ana Lima",
+                  "initials": "AL",
+                  "url": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Acesso negado"
+          }
+        },
+        "security": [
+          {
+            "acesso": []
+          }
+        ]
+      }
+    },
+    "/me/picture": {
+      "put": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Enviar foto",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "initials": {
+                      "nullable": true
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "name": "Ana Lima",
+                  "initials": null,
+                  "url": "/me/picture?v=d4e0cbf4-8361-4cd6-bf29-1dc5003d4436"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Acesso negado"
+          }
+        },
+        "security": [
+          {
+            "acesso": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "image/png": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/jpeg": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Restaurar iniciais",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "initials": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "nullable": true
+                    }
+                  }
+                },
+                "example": {
+                  "name": "Ana Lima",
+                  "initials": "AL",
+                  "url": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Acesso negado"
+          }
+        },
+        "security": [
+          {
+            "acesso": []
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "Perfil"
+        ],
+        "summary": "Ler imagem do perfil",
+        "security": [
+          {
+            "acesso": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Imagem salva"
+          },
+          "404": {
+            "description": "Sem imagem"
+          },
+          "401": {
+            "description": "Acesso negado"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "acesso": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
